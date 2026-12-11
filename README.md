@@ -1,6 +1,6 @@
 # Proofreading
 
-A Claude Code skill for proofreading academic papers against a structured checklist covering paper structure, math notation, statistical relevance, figures and tables, grammar and style, and abbreviations.
+A Claude Code skill for proofreading academic papers against a structured checklist covering paper structure, math notation, statistical relevance, figures and tables, grammar and style, abbreviations, and a general revising, editing and proofreading checklist.
 
 ## Experience
 [I](https://jakob-thumm.com) went through a hard school with [my professor](https://www.ce.cit.tum.de/en/cps/members/prof-dr-ing-matthias-althoff/) highlighting every single detail that differentiates an average paper from an outstanding scientific work.
@@ -19,7 +19,7 @@ Do not hesitate to open up a pull request to extend this skill further!
 
 ## Checks
 
-This skill contains over 100 checks, which we categorize into 6 groups. The following list gives a brief summary of the most important checks in each group.
+This skill contains over 200 checks, which we categorize into 7 groups. The following list gives a brief summary of the most important checks in each group.
 
 **Check 1 — Paper Structure** (`intro`)
 - Abstract follows the four-part structure: motivation, gap, approach, quantitative result
@@ -51,6 +51,14 @@ This skill contains over 100 checks, which we categorize into 6 groups. The foll
 - Every abbreviation is introduced on first use in the body with the full term
 - Article agreement (`a`/`an`) and plural formation (`NNs` not `NN's`) are checked
 
+**Check 7 — Revising, Editing and Proofreading** (`revision`)
+- Coherence: central claim, topic sentences, section balance, transitions and a conclusion that restates the claim
+- Voice and presentation: evidence followed by analysis, integrated quotations, heading hierarchy, citations and a reference list
+- Sentence and word level: fragments, comma splices, run-ons, contractions, generalised language and real-word spelling errors
+- Steps only the author can do (read aloud, rest 48 hours, recheck the instructions) are listed as unscored reminders
+
+Source: *The Writing Process Checklist: Revising, Editing, and Proofreading* (Athabasca University Write Site).
+
 ## Requirements
 
 Install Python dependencies with:
@@ -68,7 +76,7 @@ pip install -r requirements.txt
 ```
 
 - `path` — path to the root `.tex` file or directory of `.tex` files (default: current directory). A `.pdf` file can also be provided to extract annotations.
-- `--check <id>` — run only one check: `intro`, `math-notation`, `stats`, `figures`, `grammar`, `abbrev`
+- `--check <id>` — run only one check: `intro`, `math-notation`, `stats`, `figures`, `grammar`, `abbrev`, `revision`
 - `--interactive` — fix issues one by one instead of producing a written report
 
 ## Contribute
