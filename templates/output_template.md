@@ -7,15 +7,16 @@
 
 ## Scorecard
 
-| # | Check                   | Errors | Warnings | Info | Total |
-|---|-------------------------|--------|----------|------|-------|
-| 1 | Abbreviations           | n      | n        | n    | n     |
-| 2 | Math Symbols & Notation | n      | n        | n    | n     |
-| 3 | Introduction Structure  | n      | n        | n    | n     |
-| 4 | Grammar & Style         | n      | n        | n    | n     |
-| 5 | Figures & Tables        | n      | n        | n    | n     |
-| 6 | Statistical Relevance   | n      | n        | n    | n     |
-|   | **Total**               | **n**  | **n**    | **n**| **n** |
+| # | Check                         | Errors | Warnings | Info | Total |
+|---|-------------------------------|--------|----------|------|-------|
+| 1 | Paper Structure               | n      | n        | n    | n     |
+| 2 | Math Symbols & Notation       | n      | n        | n    | n     |
+| 3 | Statistical Relevance         | n      | n        | n    | n     |
+| 4 | Figures & Tables              | n      | n        | n    | n     |
+| 5 | Grammar & Style               | n      | n        | n    | n     |
+| 6 | Abbreviations                 | n      | n        | n    | n     |
+| 7 | Revising, Editing & Proofreading | n   | n        | n    | n     |
+|   | **Total**                     | **n**  | **n**    | **n**| **n** |
 
 ---
 
@@ -35,15 +36,13 @@
 
 ---
 
-## 1. Abbreviations
+## 1. Paper Structure
 
-**Summary:** {{abbreviations_summary}}
-
-*1–2 sentences on the key abbreviation issues found. E.g.: "All abbreviations are correctly introduced. However, three instances of incorrect article usage (a NN → an NN) and one double introduction were found."*
+**Summary:** {{intro_summary}}
 
 ### Findings
 
-{{abbreviations_findings}}
+{{intro_findings}}
 
 *Format per finding:*
 *`- [SEVERITY] file.tex:LINE — description`*
@@ -62,27 +61,17 @@
 
 ---
 
-## 3. Introduction Structure
+## 3. Statistical Relevance
 
-**Summary:** {{intro_summary}}
-
-### Findings
-
-{{intro_findings}}
-
----
-
-## 4. Grammar & Style
-
-**Summary:** {{grammar_summary}}
+**Summary:** {{stats_summary}}
 
 ### Findings
 
-{{grammar_findings}}
+{{stats_findings}}
 
 ---
 
-## 5. Figures & Tables
+## 4. Figures & Tables
 
 **Summary:** {{figures_summary}}
 
@@ -92,10 +81,41 @@
 
 ---
 
-## 6. Statistical Relevance
+## 5. Grammar & Style
 
-**Summary:** {{stats_summary}}
+**Summary:** {{grammar_summary}}
 
 ### Findings
 
-{{stats_findings}}
+{{grammar_findings}}
+
+---
+
+## 6. Abbreviations
+
+**Summary:** {{abbreviations_summary}}
+
+### Findings
+
+{{abbreviations_findings}}
+
+---
+
+## 7. Revising, Editing & Proofreading
+
+**Summary:** {{revision_summary}}
+
+### Findings
+
+{{revision_findings}}
+
+---
+
+## Manual Reminders
+
+These steps from the revising, editing and proofreading checklist need the author:
+
+- Read the paper aloud or with a text-to-speech tool.
+- Leave it for about 48 hours, then do a final review.
+- Review the venue or assignment instructions one final time.
+- Check your personal error log and a grammar handbook.

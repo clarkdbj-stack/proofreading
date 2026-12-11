@@ -1,6 +1,6 @@
 ---
 name: proofread
-description: Proofread an academic paper against a structured checklist covering abbreviations, math notation, introduction structure, grammar and style, figures and tables, and statistical relevance. Two modes — report (full written report) and interactive (fix issues step by step together with the user).
+description: Proofread an academic paper against a structured checklist covering abbreviations, math notation, introduction structure, grammar and style, figures and tables, statistical relevance, and the revising, editing and proofreading checklist. Two modes — report (full written report) and interactive (fix issues step by step together with the user).
 allowed-tools: Read Bash Edit
 license: MIT license
 metadata:
@@ -11,7 +11,7 @@ metadata:
 
 ## Overview
 
-Systematically proofread an academic paper against six structured checks. Each check scans the full paper and collects concrete, line-level findings.
+Systematically proofread an academic paper against seven structured checks. Each check scans the full paper and collects concrete, line-level findings.
 
 Two modes are available:
 - **Report mode** (default): produces a single prioritized written report organized by check, with a summary scorecard at the top.
@@ -34,7 +34,7 @@ Use this skill when:
 ```
 
 - `path` — path to the paper's root `.tex` file or directory containing `.tex` files. Defaults to the current directory.
-- `--check <id>` — run only a specific check. IDs: `intro`, `math-notation`, `stats`, `figures`, `grammar`, `abbrev`. Omit to run all six.
+- `--check <id>` — run only a specific check. IDs: `intro`, `math-notation`, `stats`, `figures`, `grammar`, `abbrev`, `revision`. Omit to run all seven.
 - `--interactive` — enable interactive mode. Omit for report mode.
 
 ---
@@ -649,6 +649,93 @@ Plurals of abbreviations are formed by appending a lowercase `s` directly: `NNs`
 
 ---
 
+### Check 7: Revising, Editing and Proofreading
+
+**Goal**: Apply the general writing-process checklist (*The Writing Process Checklist: Revising, Editing, and Proofreading*, Athabasca University Write Site) to the paper: coherence, voice, presentation, grammar, sentence structure, style and mechanics. Rules already covered by Checks 1–6 are cross-referenced, not repeated: if the earlier check already reported the same location, do not report it again here.
+
+In the checklist, "thesis" means the paper's central claim. For a research paper, read it as the main contribution stated in the abstract and introduction.
+
+#### 7.1 Coherence
+
+- `[ERROR]` if the central claim does not answer the question the paper sets out to address, or no central claim can be found. `[VIBE]`
+- `[WARN]` if the introduction's statement of the central claim does not preview the topics of the body sections. `[VIBE]`
+- `[WARN]` if body sections are in an order where a later section is needed to understand an earlier one. `[VIBE]`
+- `[INFO]` if a body section at the same heading level is more than three times the length of its shortest sibling. Report the word counts; this is a balance prompt, not a rule. `[HARD]`
+- `[WARN]` if a body paragraph has no topic sentence (its first sentence does not state what the paragraph argues). `[VIBE]`
+- `[WARN]` if a body paragraph does not support the central claim. `[VIBE]`
+- `[WARN]` if the conclusion does not revisit the main points or restate the central claim. New content in the conclusion is reported under 1.8. `[VIBE]`
+- `[WARN]` if transitions between paragraphs are missing, so the argument jumps. `[VIBE]`
+- `[INFO]` if more than half of the sentences in a paragraph open with a transitional word or phrase (however, moreover, furthermore, additionally, in addition, thus, therefore, consequently, hence). The checklist asks for transitions "within moderation". `[HARD]`
+- `[WARN]` if the title does not capture the paper's main claim or contribution. `[VIBE]`
+
+#### 7.2 Voice
+
+- `[WARN]` if a paragraph is mostly summary or quotation of sources with no sentence of the author's own analysis. `[VIBE]`
+- `[WARN]` if evidence (a citation, quotation, figure or result) is not followed by analysis, interpretation or discussion. `[VIBE]`
+- `[WARN]` if a quotation stands as its own sentence without a lead-in or integration into the author's sentence. `[MIX]`
+- `[INFO]` for each block quotation of four or more lines (`quote`, `quotation`, `displayquote` environments, or long indented passages). Keep them to a minimum. `[HARD]`
+- `[INFO]` if a paraphrase follows its cited source's wording closely. Report only when the source text is available; otherwise list paraphrased passages in the manual reminders (7.8). `[VIBE]`
+- Passive voice and "to be" verbs: covered by 5.1. Do not repeat.
+- `[WARN]` for informal or conversational language: idioms, clichés, adages, slang and expletives (e.g., "a game changer", "at the end of the day", "low-hanging fruit", "a no-brainer", "kind of", "pretty much"). `[MIX]`
+
+#### 7.3 Presentation
+
+- `[WARN]` if the document has no title block (`\title`/`\maketitle` or a title page). `[HARD]`
+- `[INFO]` if paragraphs are separated by vertical space instead of indentation (non-zero `\parskip`, the `parskip` package, or repeated `\noindent`), unless the venue template requires it. `[HARD]`
+- `[ERROR]` if heading levels are skipped (e.g., `\section` followed directly by `\subsubsection`). `[HARD]`
+- `[WARN]` if body text changes font, font size or colour (`\textcolor`, `\color`, `\fontsize`, `\large`, `\small` and similar in running text). Venue templates and figures are exempt. `[HARD]`
+- `[WARN]` if page numbers are suppressed (`\pagestyle{empty}`, `\thispagestyle{empty}` beyond the title page), unless the venue template requires it. `[HARD]`
+- `[ERROR]` if a direct quotation or paraphrase has no in-text citation. `[MIX]`
+- `[ERROR]` if there is no reference list (`\bibliography`, `\printbibliography` or `thebibliography`), or a cited key is missing from it. `[HARD]`
+- `[WARN]` if reference entries are formatted inconsistently (mixed author-name formats, missing years or venues). `[MIX]`
+- `[INFO]` remind the user to check the paper against the venue or assignment instructions. Ask for them if they are not provided; check page limits and required sections when they are. `[VIBE]`
+
+#### 7.4 Grammar
+
+- `[ERROR]` for subject-verb disagreement (singular subject with plural verb or the reverse), including subjects separated from the verb by a long phrase. `[VIBE]`
+- Verb tense consistency: covered by 5.2. Do not repeat.
+- `[WARN]` if a pronoun has an unclear or distant antecedent, including a bare "this" or "it" at the start of a sentence that could refer to more than one earlier noun ("This shows..." → "This result shows..."). `[MIX]`
+- `[WARN]` for gendered generic pronouns ("he", "his" for an unspecified person, "he or she", "his/her"). Use singular "they" or recast. `[MIX]`
+- `[WARN]` for incorrect prepositions (e.g., "different than" in formal prose → "different from", "comprised of" → "composed of" or "comprises", "based off" → "based on"). `[VIBE]`
+
+#### 7.5 Sentence structure
+
+- `[WARN]` if a sentence is unclear on first reading: the subject, verb or claim is hard to find. `[VIBE]`
+- `[INFO]` for sentences over 40 words. Report the count and suggest a split point. This is a review prompt, not a rule: the checklist gives no number. `[HARD]`
+- `[ERROR]` for sentence fragments (no main verb, or a dependent clause standing alone). `[VIBE]`
+- `[ERROR]` for comma splices (two independent clauses joined only by a comma). `[VIBE]`
+- `[ERROR]` for run-on sentences (two independent clauses with no punctuation or conjunction). `[VIBE]`
+- `[INFO]` if three or more consecutive sentences open with the same word or the same structure. `[MIX]`
+- `[INFO]` if three or more consecutive sentences are each under eight words (choppy). `[HARD]`
+
+#### 7.6 Style
+
+- `[WARN]` if the same content word (not a defined technical term) is repeated within two consecutive sentences without purpose; suggest a synonym or a pronoun. Redundant content is covered by 5.9. `[MIX]`
+- Academic versus informal word choice: covered by 7.2. Do not repeat.
+- `[ERROR]` if the paper mixes perspectives: first person in some sections and impersonal third person in others. If the paper is written in third person, check the introduction and conclusion for "I", "we", "us" and "our". `[HARD]`
+- `[WARN]` for empty modifiers and intensifiers not already listed in 5.5: "huge", "greatly", "really", "extremely", "totally", "truly", "highly", "incredibly", "basically", "actually". `[HARD]`
+- `[INFO]` if a paragraph has a high density of adverbs and adjectives that carry no measurable meaning. `[VIBE]`
+- `[WARN]` if a sentence is overcrowded: stacked noun phrases, several qualifications or nested clauses that make it unclear. `[VIBE]`
+- `[WARN]` for generalised language: "many", "things", "stuff", "a lot of", "lots of", "various", "several" where a number or a specific noun is available. `[HARD]`
+
+#### 7.7 Proofreading
+
+- `[ERROR]` for missing or misplaced punctuation: commas, colons, semicolons, apostrophes, full stops and capitalisation. Oxford comma and `i.e.,`/`e.g.,` are covered by 5.4. `[MIX]`
+- `[ERROR]` for contractions in running text ("don't" → "do not", "it's" → "it is", "can't" → "cannot"). Quotations are exempt. `[HARD]`
+- `[ERROR]` for spelling errors. `[HARD]`
+- `[ERROR]` for real-word errors a spell checker misses: its/it's, their/there/they're, affect/effect, then/than, form/from, lose/loose, principle/principal, complement/compliment, and doubled words ("the the"). `[MIX]`
+
+#### 7.8 Manual reminders
+
+The checklist includes steps an agent cannot do for the author. Do not score them. List them under **Manual Reminders** at the end of the report:
+
+- Read the paper aloud or with a text-to-speech tool to hear mistakes.
+- Leave the paper for about 48 hours before the final review.
+- Review the venue or assignment instructions one final time.
+- Check your personal error log and a grammar handbook (the checklist points to the Athabasca University Write Site's "Common Sentence Faults" and English Grammar Handbook).
+
+---
+
 ## Mode A: Report Mode (default)
 
 After all checks are complete, produce a single report with the following structure (see **Output Format** below). Do not edit any source files.
@@ -717,6 +804,7 @@ After all checks are complete, produce a single Markdown report. Follow the stru
 4. **Per-check sections** (one per check):
    - **Summary**: 1–2 sentences on the key findings for that check (e.g., "All abbreviations are correctly introduced. However, three `a NN` article errors and one double introduction were found.").
    - **Findings**: individual findings in finding format (see below). Write "No issues found." if the check is clean.
+5. **Manual Reminders**: the unscored author steps from 7.8.
 
 ### Finding Format
 
